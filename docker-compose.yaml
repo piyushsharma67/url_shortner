@@ -1,0 +1,20 @@
+version: '3.9'
+
+services:
+  app:
+    container_name: url-shortener-dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app  # Mount local project into container
+      - air-bin:/go/bin  # Cache go/bin for Air
+    command: ["air"]
+    environment:
+      - AIR_ENV=development
+    restart: unless-stopped
+
+volumes:
+  air-bin:
